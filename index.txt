@@ -1,0 +1,63 @@
+Hãy tạo hướng dẫn từng bước bằng tiếng Việt để lập trình app Quiz "EcoFeast" trên MIT App Inventor với các yêu cầu sau:
+
+DỮ LIỆU:
+- Tạo 1 biến toàn cục `danh_sach_cau_hoi` kiểu List of Lists
+- Mỗi list con có định dạng: ["Câu hỏi", "Đáp án A", "Đáp án B", "Đáp án C", "Đáp án D", số_chỉ_vị_trí_đúng]
+- Ví dụ: ["1 quả táo lãng phí = ?", "A. 100g CO2", "B. 200g CO2", "C. 300g CO2", "D. 400g CO2", 2]
+
+THIẾT KẾ GIAO DIỆN:
+Cần các component:
+- 1 Label tên `Label_CauHoi` (hiển thị câu hỏi)
+- 4 Button tên `Btn_A`, `Btn_B`, `Btn_C`, `Btn_D` (hiển thị đáp án)
+- 1 Label ẩn tên `Label_Diem` (hiển thị điểm)
+- 1 Clock tên `Clock1` (để delay chuyển câu)
+
+HƯỚNG DẪN THEO TỪNG BƯỚC CỤ THỂ:
+
+BƯỚC 1: KHỞI TẠO BIẾN
+1. Tạo biến toàn cục `danh_sach_cau_hoi` = [list các câu hỏi]
+2. Tạo biến `cau_hien_tai` = 1
+3. Tạo biến `diem_so` = 0
+
+BƯỚC 2: HIỂN THỊ CÂU HỎI ĐẦU TIÊN
+Khi màn hình khởi động (Screen1.Initialize):
+- Gọi thủ tục "HienThiCauHoi" với tham số `cau_hien_tai`
+
+BƯỚC 3: TẠO THỦ TỤC "HienThiCauHoi"
+1. Đặt `Label_CauHoi.Text` = lấy phần tử thứ 1 của list con tại vị trí `cau_hien_tai`
+2. Đặt `Btn_A.Text` = lấy phần tử thứ 2
+3. Đặt `Btn_B.Text` = lấy phần tử thứ 3
+4. Đặt `Btn_C.Text` = lấy phần tử thứ 4
+5. Đặt `Btn_D.Text` = lấy phần tử thứ 5
+
+BƯỚC 4: XỬ LÝ KHI NHẤN NÚT (DÙNG CHUNG 1 LOGIC)
+Tạo thủ tục "KiemTraDapAn" với tham số `vi_tri_nhan`:
+1. Lấy `dap_an_dung` = phần tử thứ 6 của list con hiện tại
+2. Nếu `vi_tri_nhan` = `dap_an_dung`:
+   - Tăng `diem_so` lên 1
+   - Đổi màu nút nhấn thành màu xanh (BgColor)
+3. Nếu không:
+   - Đổi màu nút thành đỏ
+   - Đổi màu nút đúng thành xanh
+4. Đặt `Clock1.TimerInterval` = 1000 (1 giây)
+5. Bật `Clock1.TimerEnabled`
+
+BƯỚC 5: TỰ ĐỘNG CHUYỂN CÂU
+Khi `Clock1.Timer`:
+1. Tắt `Clock1.TimerEnabled`
+2. Tăng `cau_hien_tai` lên 1
+3. Nếu `cau_hien_tai` <= 10:
+   - Gọi "HienThiCauHoi"
+   - Reset màu các nút về mặc định
+4. Nếu không:
+   - Ẩn 4 nút đáp án
+   - Hiển thị `Label_Diem.Text` = "Điểm của bạn: " + `diem_so` + "/10"
+   - Hiển thị thông điệp kết thúc
+
+CÁCH KÉO KHỐI CỤ THỂ:
+- Dùng khối "when Screen1.Initialize"
+- Dùng khối "procedure HienThiCauHoi number cau_so"
+- Dùng khối "when Btn_A.Click" gọi "call KiemTraDapAn" với giá trị 1
+- Dùng khối "when Clock1.Timer"
+
+YÊU CẦU: Giải thích rõ từng loại khối cần kéo, vị trí trong palette, và cách kết nối chúng
